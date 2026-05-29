@@ -1,0 +1,42 @@
+<section class="p-8">
+  <h1 class="text-4xl font-bold mb-8 text-pink-700">Listado de países</h1>
+
+  @if (paisesResource.isLoading()) {
+    <p>Cargando países...</p>
+  }
+
+  @if (paisesResource.error()) {
+    <p>Error al cargar países</p>
+  }
+
+  @if (paisesResource.hasValue()) {
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      @for (char of paisesResource.value(); track char.name.official) {
+        <div class="border rounded-xl p-4 shadow-md">
+          <img
+            [src]="char.flags.png"
+            [alt]="char.flags.alt"
+            [routerLink]="['/paises', char.name.official]"
+            class="w-full h-64 object-cover rounded-lg"
+          />
+
+          <div class="mt-4">
+            <a class="text-xl font-bold text-pink-700" [routerLink]="['/paises', char.name.official]">
+              {{ char.name.official }}
+            </a>
+
+            <p class="text-sm font-semibold">
+              {{ char.name.common }}
+            </p>
+
+
+            <p class="text-sm">
+              Capital:
+              {{ char.capital?.[0] }}
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

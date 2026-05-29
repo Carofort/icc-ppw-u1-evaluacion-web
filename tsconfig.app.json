@@ -8,7 +8,7 @@
   },
   "include": [
     "src/**/*.ts"
-  ],
+, "src/app/features/paises-detail-page"  ],
   "exclude": [
     "src/**/*.spec.ts"
   ]
